@@ -7,7 +7,7 @@ const SkillSphere = () => {
 
     <div className="skill-container">
       <h4 className='skill-head'>Skills.</h4>
-      <p className='skill-p'>A Lifelong Learner and a Passionate Developer My journey in tech has been a blend of formal education, hands-on projects, and invaluable guidance from mentors, teammates, and my own curiosity. I've explored multiple domains - from frontend and backend web development to  data structures, algorithms, AI/ML, and app development.</p>
+      {/* <p className='skill-p'>A Lifelong Learner and a Passionate Developer My journey in tech has been a blend of formal education, hands-on projects, and invaluable guidance from mentors, teammates, and my own curiosity. I've explored multiple domains - from frontend and backend web development to  data structures, algorithms, AI/ML, and app development.</p> */}
       <div className='skills'>
         
         <div className="shperes"><BallCanvas icon={'./js.png'} /></div>

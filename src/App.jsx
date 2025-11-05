@@ -6,6 +6,7 @@ import AnimatedBackground from './ThreeD/Background'
 import About from './components/About'
 import WorkExperience from './components/WorkExperience'
 import ContactForm from './components/ContactForm'
+import ProjectsSection from './components/ProjectsSection'
 
 
 const App = () => {
@@ -17,6 +18,7 @@ const App = () => {
         <Home/>
         <About/>
         <SkillSpheres/>
+        <ProjectsSection/>
         <WorkExperience/>
         <ContactForm/>
       </div>

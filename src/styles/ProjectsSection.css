@@ -1,0 +1,175 @@
+.projects-section {
+  padding: 3rem 1rem;
+  background-color: #000;
+  color: #fff;
+}
+
+.projects-section h2 {
+  text-align: center;
+  margin-bottom: 5rem;
+  margin-top: 2rem;
+  font-size: 3rem;
+  background: #fff;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.projects-hscroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.projects-hscroll::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.project-card {
+  flex: 0 0 calc((100% - 4rem) / 3); /* 3 cards and 2rem*2 gap */
+  box-sizing: border-box;
+  margin: 30px;
+  margin-bottom: 60px;
+  height: 340px;
+  max-width: 400px;
+  min-width: 280px;
+  background: #1d2043dc;
+  border-radius: 18px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 6px 32px #14121a44;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.project-img {
+  width: 100%;
+  height: 200px;
+  border-radius: 12px;
+  object-fit: cover;
+  transition: opacity 0.4s, transform 0.4s;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.project-name {
+    margin: 20px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: center;
+  color: #fff;
+}
+
+.project-details {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(40px);
+  transition: opacity 0.4s, transform 0.4s;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(35, 37, 96, 0.99);
+  padding: 2rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.project-card:hover .project-img,
+.project-card:focus-within .project-img {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.project-card:hover .project-details,
+.project-card:focus-within .project-details {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.project-details h3 {
+  margin-bottom: 0.7rem;
+  font-size: 1.5rem;
+}
+
+.project-details p {
+  color: #b0b0ff;
+  margin-bottom: 1.2rem;
+}
+
+.tech-list {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.96rem;
+  color: #b6baff;
+  margin-bottom: 1.2rem;
+}
+
+.tech-list span {
+  background: #212758;
+  padding: 0.35em 0.9em;
+  border-radius: 8px;
+}
+
+.project-links {
+  display: flex;
+  gap: 13px;
+}
+
+.project-links a {
+  background: #667eea;
+  color: #fff;
+  padding: 0.53em 1.3em;
+  border-radius: 7px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+  box-shadow: 0 2px 15px #6a6b9c13;
+}
+
+.project-links a:hover {
+  background: #4a52a2;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .project-card {
+    flex: 0 0 calc((100% - 1rem) / 2);
+  }
+}
+
+@media (max-width: 650px) {
+  .project-card {
+    flex: 0 0 90vw;
+    min-width: 90vw;
+  }
+  .projects-section h2 {
+    font-size: 40px;
+    margin-bottom: 2rem;
+    margin-top: 0rem;
+  }
+  .projects-hscroll {
+    gap: 1rem;
+  }
+  .project-img {
+    height: 150px;
+  }
+  .project-details {
+    padding: 1.1rem 0.7rem;
+  }
+}
