@@ -1,42 +1,56 @@
-import React, { useRef, useMemo } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Points, PointMaterial } from "@react-three/drei";
-// import * as THREE from "three";
-import "../styles/Background.css"
+import React, { useMemo, useRef } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { PointMaterial, Points } from '@react-three/drei';
+import '../styles/Background.css';
 
 const Particles = () => {
   const pointsRef = useRef();
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     if (pointsRef.current) {
-      pointsRef.current.rotation.y += 0.0008; // Slow rotation effect
+      pointsRef.current.rotation.y += delta * 0.035;
+      pointsRef.current.rotation.x += delta * 0.01;
     }
   });
 
-  // Mobile check
-  const isMobile = window.innerWidth < 768;
-  const particleCount = isMobile ? 2000 : 5000;
+  const particleCount = useMemo(() => {
+    if (typeof window === 'undefined') return 1400;
+    return window.innerWidth < 768 ? 650 : 1400;
+  }, []);
 
-  // Generate particles using `particleCount`
   const particles = useMemo(() => {
-    const positions = new Float32Array(particleCount * 2); // Each point has x, y, z
-    for (let i = 0; i < particleCount * 3; i++) {
-      positions[i] = (Math.random() - 0.5) * 15;
+    const positions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount * 3; i += 3) {
+      positions[i] = (Math.random() - 0.5) * 18;
+      positions[i + 1] = (Math.random() - 0.5) * 18;
+      positions[i + 2] = (Math.random() - 0.5) * 16;
     }
     return positions;
   }, [particleCount]);
+
   return (
     <Points ref={pointsRef} positions={particles} frustumCulled={false}>
-      <PointMaterial color="white" size={0.02} transparent opacity={0.7} depthWrite={false} />
+      <PointMaterial
+        color="#b8b5ff"
+        size={0.024}
+        sizeAttenuation
+        transparent
+        opacity={0.55}
+        depthWrite={false}
+      />
     </Points>
   );
 };
 
 const AnimatedBackground = () => {
   return (
-    <div className="canvas-container">
-      <Canvas camera={{ position: [0, 0, 5] }}  style={{ background: "black" }}>
-        <ambientLight intensity={0.3} />
+    <div className="canvas-container" aria-hidden="true">
+      <Canvas
+        dpr={[1, 1.5]}
+        camera={{ position: [0, 0, 5], fov: 60 }}
+        gl={{ antialias: false, powerPreference: 'low-power' }}
+        style={{ background: '#06060b' }}
+      >
         <Particles />
       </Canvas>
     </div>
